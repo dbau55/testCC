@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Baumann</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #1a3c2e;
+      --green-mid:   #2d6a4f;
+      --green-light: #52b788;
+      --green-pale:  #d8f3dc;
+      --cream:       #f8f5f0;
+      --text:        #1e2a23;
+      --text-muted:  #5a7267;
+      --border:      #c8ddd1;
+      --white:       #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: var(--green-mid); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(26, 60, 46, 0.96);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2.5rem;
+      height: 60px;
+    }
+
+    nav .logo {
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: rgba(255,255,255,0.8);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--green-light); text-decoration: none; }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(82,183,136,0.25) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    }
+
+    .hero-content { position: relative; max-width: 700px; }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: var(--green-pale);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    #hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: var(--white);
+      font-weight: normal;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    #hero .subtitle {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.75);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+
+    #hero .location {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      letter-spacing: 0.04em;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.8rem;
+      border-radius: 4px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--green-dark);
+    }
+    .btn-primary:hover { background: var(--green-pale); text-decoration: none; }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.5);
+      color: var(--white);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); text-decoration: none; }
+
+    /* ── Sections ── */
+    section { padding: 5rem 2rem; }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: normal;
+      color: var(--green-dark);
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--green-light);
+      margin-bottom: 2rem;
+    }
+
+    /* ── About ── */
+    #about { background: var(--white); }
+
+    #about p {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+      max-width: 680px;
+    }
+
+    .lang-pills {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .lang-pill {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* ── Experience ── */
+    #experience { background: var(--cream); }
+
+    .timeline { display: flex; flex-direction: column; gap: 2rem; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .timeline-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 0.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .timeline-body {
+      border-left: 2px solid var(--border);
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .timeline-body::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-light);
+    }
+
+    .timeline-role {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--green-dark);
+      margin-bottom: 0.15rem;
+    }
+
+    .timeline-org {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.9rem;
+      color: var(--green-mid);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Volunteer ── */
+    #volunteer { background: var(--white); }
+
+    .volunteer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .volunteer-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .volunteer-card:hover {
+      border-color: var(--green-light);
+      box-shadow: 0 4px 16px rgba(45,106,79,0.08);
+    }
+
+    .volunteer-card .v-org {
+      font-size: 0.78rem;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green-mid);
+      margin-bottom: 0.3rem;
+    }
+
+    .volunteer-card .v-role {
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--green-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .volunteer-card .v-date {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── Publications ── */
+    #publications { background: var(--cream); }
+
+    .pub-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .pub-item {
+      padding: 1.5rem;
+      background: var(--white);
+      border-radius: 8px;
+      border-left: 4px solid var(--green-light);
+    }
+
+    .pub-year {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .pub-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--green-dark);
+    }
+
+    /* ── Education ── */
+    #education { background: var(--white); }
+
+    .edu-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .edu-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: var(--green-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .edu-body .edu-school {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--green-dark);
+    }
+
+    .edu-body .edu-degree {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── Recognition ── */
+    #recognition { background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); }
+    #recognition h2 { color: var(--white); }
+    #recognition .section-label { color: var(--green-pale); }
+    #recognition .divider { background: rgba(255,255,255,0.3); }
+
+    .award-box {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 1.5rem 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .award-icon { font-size: 2rem; }
+
+    .award-text .award-title {
+      font-size: 1.05rem;
+      color: var(--white);
+      font-weight: bold;
+    }
+
+    .award-text .award-org {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── Contact ── */
+    #contact { background: var(--cream); text-align: center; }
+    #contact h2 { margin-bottom: 0.75rem; }
+    #contact p { color: var(--text-muted); margin-bottom: 2rem; font-size: 1rem; }
+
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.88rem;
+      color: var(--green-dark);
+      background: var(--white);
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--green-mid);
+      background: var(--green-pale);
+      text-decoration: none;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .timeline-item { grid-template-columns: 1fr; gap: 0.25rem; }
+      .timeline-date { padding-top: 0; }
+      nav ul { gap: 1rem; }
+      nav ul a { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">David Baumann</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#volunteer">Engagement</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Carbon &amp; Conservation Professional</div>
+      <h1>David Baumann</h1>
+      <p class="subtitle">Conservation Tech &amp; AI Innovation &nbsp;|&nbsp; Forest Carbon &amp; Smallholder Forestry</p>
+      <p class="location">&#127966; Montreal, Quebec, Canada</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#about">About Me</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/dkbaumann/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label">About</div>
+      <h2>Driving Impact at the Intersection of Carbon, Conservation &amp; Technology</h2>
+      <div class="divider"></div>
+      <p>
+        With over 15 years of expertise in smallholder forestry, carbon markets, and environmental policy,
+        I work at the frontier where rigorous science meets scalable climate solutions. My career has spanned
+        carbon quantification, energy efficiency, project certification, and most recently the application of
+        AI and digital innovation to accelerate conservation outcomes.
+      </p>
+      <p>
+        I am currently the <strong>Conservation Tech &amp; AI Innovation Manager</strong> at
+        <strong>Conservation International</strong> (Moore Center), following my role as
+        <strong>Senior Carbon Lead at PUR</strong>, where I led strategy around forest carbon projects
+        and smallholder programs across the Global South.
+      </p>
+      <p>
+        I am committed to developing credible, high-integrity carbon methodologies and advancing
+        digital MRV systems that unlock the next generation of nature-based solutions.
+      </p>
+
+      <div class="lang-pills">
+        <span class="lang-pill">&#127482;&#127480; English — Native</span>
+        <span class="lang-pill">&#127466;&#127480; Spanish — Full Professional</span>
+        <span class="lang-pill">&#127467;&#127479; French — Professional</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-label">Experience</div>
+      <h2>Career</h2>
+      <div class="divider"></div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-date">2024 – Present</div>
+          <div class="timeline-body">
+            <div class="timeline-role">Conservation Tech &amp; AI Innovation Manager</div>
+            <div class="timeline-org">Conservation International — Moore Center</div>
+            <div class="timeline-desc">
+              Leading the integration of AI and digital innovation tools to accelerate and scale
+              nature-based conservation programs globally.
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Prior</div>
+          <div class="timeline-body">
+            <div class="timeline-role">Senior Carbon Lead</div>
+            <div class="timeline-org">PUR</div>
+            <div class="timeline-desc">
+              Led carbon strategy for smallholder forestry programs, overseeing carbon quantification
+              methodologies, certification processes, and project portfolio development.
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Earlier Roles</div>
+          <div class="timeline-body">
+            <div class="timeline-role">Carbon &amp; Energy Efficiency Consulting</div>
+            <div class="timeline-org">Various Organizations — Montreal Area</div>
+            <div class="timeline-desc">
+              Over 15 years spanning carbon markets, energy efficiency programs, environmental policy,
+              and climate finance across the public and private sectors.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Volunteer / Engagement -->
+  <section id="volunteer">
+    <div class="container">
+      <div class="section-label">Engagement</div>
+      <h2>Volunteer &amp; Advisory Roles</h2>
+      <div class="divider"></div>
+
+      <div class="volunteer-grid">
+
+        <div class="volunteer-card">
+          <div class="v-org">BCarbon</div>
+          <div class="v-role">Technical Review Committee Member</div>
+          <div class="v-date">Dec 2025 – Present</div>
+        </div>
+
+        <div class="volunteer-card">
+          <div class="v-org">Isometric</div>
+          <div class="v-role">Science Network Member</div>
+          <div class="v-date">Oct 2025 – Present</div>
+        </div>
+
+        <div class="volunteer-card">
+          <div class="v-org">Plan Vivo Foundation</div>
+          <div class="v-role">Incubator Mentor</div>
+          <div class="v-date">Nov 2024 – Present</div>
+        </div>
+
+        <div class="volunteer-card">
+          <div class="v-org">Plan Vivo</div>
+          <div class="v-role">Community Forestry Methodology Working Group</div>
+          <div class="v-date">Jan 2022 – Sep 2025</div>
+        </div>
+
+        <div class="volunteer-card">
+          <div class="v-org">Taking Root</div>
+          <div class="v-role">Board Member</div>
+          <div class="v-date">Sep 2016 – Mar 2021</div>
+        </div>
+
+        <div class="volunteer-card">
+          <div class="v-org">Verra / DMRV Working Group</div>
+          <div class="v-role">Working Group Member</div>
+          <div class="v-date">Ongoing</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section id="publications">
+    <div class="container">
+      <div class="section-label">Publications</div>
+      <h2>Writing &amp; Research</h2>
+      <div class="divider"></div>
+
+      <div class="pub-list">
+        <div class="pub-item">
+          <div class="pub-year">2020</div>
+          <div class="pub-title">EM&amp;V in a Time of Change</div>
+        </div>
+        <div class="pub-item">
+          <div class="pub-year">2008</div>
+          <div class="pub-title">The Effects of Governmental Energy Efficiency Activities</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <div class="section-label">Education</div>
+      <h2>Academic Background</h2>
+      <div class="divider"></div>
+
+      <div class="edu-item">
+        <div class="edu-icon">&#127979;</div>
+        <div class="edu-body">
+          <div class="edu-school">The University of Texas at Austin</div>
+          <div class="edu-degree">LBJ School of Public Affairs</div>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-icon">&#127807;</div>
+        <div class="edu-body">
+          <div class="edu-school">Google for Startups Accelerator: Climate Change</div>
+          <div class="edu-degree">Participant — Jun–Aug 2021</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recognition -->
+  <section id="recognition">
+    <div class="container">
+      <div class="section-label">Recognition</div>
+      <h2>Awards</h2>
+      <div class="divider"></div>
+      <div class="award-box">
+        <div class="award-icon">&#127942;</div>
+        <div class="award-text">
+          <div class="award-title">New Professional Award</div>
+          <div class="award-org">American Energy Services Professionals &nbsp;·&nbsp; May 2018</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2>Get in Touch</h2>
+      <div class="divider" style="margin: 0 auto 2rem;"></div>
+      <p>Interested in forest carbon, conservation tech, or climate innovation? I'd love to connect.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="https://www.linkedin.com/in/dkbaumann/" target="_blank" rel="noopener">
+          <!-- LinkedIn icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.27c-.97 0-1.75-.79-1.75-1.77s.78-1.77 1.75-1.77 1.75.79 1.75 1.77-.78 1.77-1.75 1.77zm13.5 11.27h-3v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.97v5.69h-3v-10h2.88v1.37h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.59v5.58z"/>
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 David Baumann &nbsp;·&nbsp; Montreal, Quebec, Canada</p>
+  </footer>
+
+</body>
+</html>
